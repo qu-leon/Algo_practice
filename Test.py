@@ -347,6 +347,11 @@ class TestSolutions3(unittest.TestCase):
     def test_largest_rectangle_area(self):
         self.assertEqual(self.solution.largestRectangleArea([2, 1, 5, 6, 2, 3]), 10)
 
+    def test_count_pyramids(self):
+        self.assertEqual(self.solution.countPyramids([[1, 1, 1], [1, 1, 1]]), 2)
+        self.assertEqual(self.solution.countPyramids([[0, 1, 0], [1, 0, 1]]), 0)
+        self.assertEqual(self.solution.countPyramids([[1] * 5 for _ in range(3)]), 14)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
