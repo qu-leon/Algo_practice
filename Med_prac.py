@@ -311,6 +311,20 @@ class Solutions2:
         result.extend(intervals[i:])
         return result
 
+    # DSA: Array, Dynamic Programming, Greedy
+    def canJump(self, nums: list[int]) -> bool:
+        """
+        Given an array of non-negative integers nums, you are initially positioned at the first index of the array.
+        Each element in the array represents your maximum jump length at that position.
+        Determine if you are able to reach the last index.
+        """
+        max_reach = 0
+        for i, jump in enumerate(nums):
+            if i > max_reach:
+                return False
+            max_reach = max(max_reach, i + jump)
+        return True
+
     # endregion
 
     # region Dynamic programming
