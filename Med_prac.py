@@ -757,6 +757,29 @@ class Solutions2:
                 max_val = max(max_val, num)
         return max_val
 
+    # DSA: Matrix, Hash Set, Duplicate Detection
+    def isValidSudoku(self, board: List[List[str]]) -> bool:
+        """
+        Given a 9x9 Sudoku board, determine if it is valid.
+        Only the filled cells need to be validated according to the rules of Sudoku.
+        """
+        rows = [set() for _ in range(9)]
+        cols = [set() for _ in range(9)]
+        boxes = [set() for _ in range(9)]
+
+        for i in range(9):
+            for j in range(9):
+                if board[i][j] == ".":
+                    continue
+                if (board[i][j] in rows[i] or
+                    board[i][j] in cols[j] or
+                    board[i][j] in boxes[(i // 3) * 3 + j // 3]):
+                    return False
+                rows[i].add(board[i][j])
+                cols[j].add(board[i][j])
+                boxes[(i // 3) * 3 + j // 3].add(board[i][j])
+        return True
+
     # endregion
 
     # region Backtracking

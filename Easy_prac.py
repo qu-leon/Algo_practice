@@ -281,6 +281,19 @@ class Solutions:
         parsed_date = datetime.strptime(date, input_format)
         return parsed_date.strftime(output_format)
 
+    # DSA: String, Linear Scan, Character Code Arithmetic
+    def replaceDigits(self, s: str) -> str:
+        """
+        Given a string s containing digits, replace each digit with its corresponding character.
+        """
+        result = []
+        for i, char in enumerate(s):
+            if char.isdigit() and i > 0:
+                result.append(chr(ord(s[i - 1]) + int(char)))
+            else:
+                result.append(char)
+        return "".join(result)
+
     # endregion
 
     # region Math and digit manipulation
